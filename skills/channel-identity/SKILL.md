@@ -111,6 +111,9 @@ and the pitfalls seen in practice.
   tape stop…) and music beds (lo-fi, ragtime, tension) from a cue sheet. These are
   sketches for picking a direction. The final music should come from a library
   licensed for YouTube, and you should tell the user so.
+- `scripts/check_names.py`: checks channel-name candidates. For each name it looks
+  up the YouTube @handle, runs a YouTube channel search and checks whether the .com is
+  registered. Run it before showing any name.
 - `assets/notebook-template.html`: the identity notebook page (rail, receipts, option
   grid, recommendation, how to answer).
 

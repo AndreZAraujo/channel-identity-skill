@@ -17,6 +17,11 @@ Each of these happened in a real run. They are worth checking before you show a 
   cadence quoted from memory turned out wrong. Measure it (count cuts in a sample)
   or leave it out.
 
+- **Validate names before showing them.** A first round of six unchecked names was
+  rejected. The second round showed only names that had passed the handle, channel
+  search and domain check (`check_names.py`), with the result next to each name.
+  About half of 50 brainstormed names were already in use.
+
 ## Visual
 
 - **Dark outlines vanish on dark backgrounds.** Use a light rim around characters

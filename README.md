@@ -70,6 +70,7 @@ skills/channel-identity/
   scripts/scene-kit.js        canvas toolkit: stroke styles, palettes, fonts, rim light, easing
   scripts/render_frames.mjs   headless Chrome renderer (stills or frame sequences)
   scripts/sfx.py              synthesized SFX and music beds from a cue sheet
+  scripts/check_names.py      name check: YouTube handle, channel search, .com
   assets/test-scene.html      reference scene; every option is a URL parameter
   assets/notebook-template.html
   assets/cues-example.json

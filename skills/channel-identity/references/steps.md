@@ -126,8 +126,19 @@ of the final music.
 and the banner.
 **Render at real sizes:** avatar at 800×800 and at 48 px; banner at 2560×1440 with
 the 1546×423 safe area marked.
-**Watch:** check that the name isn't taken on YouTube and the main social networks,
-and that the handle and domain are available.
+**Validate before showing.** Brainstorm widely (30–50 names in several directions:
+puns on the host, market or topic jargon, the voice's catchphrases, the host's name
+as the brand, short invented words), then run `scripts/check_names.py`. It checks the
+YouTube @handle, the YouTube channel search and the .com domain. Web-search the
+finalists for newsletters, podcasts and brands, and only present names that pass,
+each with its check marks and the date of the check. A round of unchecked names
+wastes the user's attention: a favourite that turns out to be taken is worse than no
+favourite.
+**Show:** the name as a wordmark in the title font, a tagline in the label font, the
+provisional avatar, and a feed-size mock (36 px avatar, channel name, handle).
+**Then:** logo, avatar and banner as a second round, once the name is locked. Tell
+the user to reserve the handle on YouTube and the main social networks on the same
+day, and to run a trademark search if the brand will grow.
 **Receipt:** the name, handle, files and the clear-space rules.
 
 ## 12. Thumbnail template
