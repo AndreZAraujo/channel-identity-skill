@@ -156,6 +156,11 @@ data appears.
 **Render:** 3–4 templates with a real video idea, at 1280×720 and at ~168×94 in a
 mock feed next to other thumbnails.
 **Rule of thumb:** 3–4 words maximum, one face or emotion, one number.
+**Users often keep several templates.** YouTube's "Test & Compare" tests up to three
+thumbnails per video and keeps the one with the most watch time. A good outcome is a
+set: three templates tested on every video, plus a special template that replaces one
+of them for a specific format (e.g. history comparisons). Record which template wins
+each test.
 **Receipt:** the template and its rules.
 
 ## Pilot
