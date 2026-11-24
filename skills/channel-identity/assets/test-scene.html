@@ -1,0 +1,126 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Identity test scene</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@600;800&family=Oswald:wght@600;700&family=Inter:wght@600;700&family=IBM+Plex+Mono:wght@600&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1280" height="720"></canvas>
+<script src="../scripts/scene-kit.js"></script>
+<script>
+// The reference test scene: a host pointing at a chart, an annotation, a reacting
+// character, a speech bubble and a few props. Swap these for your channel's own
+// subject, but keep one scene for the whole process so options stay comparable.
+//
+// Parameters (all optional):
+//   s      stroke style      vector | marker | chalk | paper
+//   b      background        white | grid | tint | dark | terminal
+//   p      palette preset    paper | night | graphite | indigo | forest
+//   pal    custom palette    bg,panel,grid,line,accent,up,down,hi (hex without #)
+//   f      font set          round | terminal | editorial | scribble
+//   rim    1 = light halo around characters (helps dark outlines on dark backgrounds)
+//   title  chart title       default "TOPIC"
+//   t      time in seconds for a still of the motion test (default: final frame)
+// The page exposes renderFrame(t) for scripts/render_frames.mjs.
+const Q = new URLSearchParams(location.search);
+let palette = Q.get('p') || 'night';
+if (Q.get('pal')) {
+  const [bg, panel, grid, line, accent, up, down, hi] = Q.get('pal').split(',').map(h => '#' + h);
+  palette = { bg, panel, grid, line, accent, up, down, hi: hi || accent, bubble: '#ffffff', outline: '#0b0d10' };
+}
+const K = makeKit(document.getElementById('c'), {
+  style: Q.get('s') || 'vector', background: Q.get('b') || 'dark', palette, fonts: Q.get('f') || 'round',
+});
+const { P, C, INK, stroke, shape, dot, ell, arc, text } = K;
+const LINE = K.darkBg ? P.line : INK;
+const TITLE = Q.get('title') || 'TOPIC';
+const RIM = Q.get('rim') === '1';
+const rim = fn => RIM ? K.withRim(fn) : fn();
+
+function host(x, y, k = 1) {
+  K.cx.save(); K.cx.translate(x, y); K.cx.scale(k, k); K.cx.translate(-x, -y);
+  shape(ell(x, y, 62, 70, 56, 0.02), C.skin, 5);
+  const hair = []; for (let i = 0; i <= 18; i++) { const a = Math.PI * (1.06 + i / 18 * 0.88), r = (i % 2 ? 66 : 80); hair.push([x + Math.cos(a) * r * 0.97, y + Math.sin(a) * r * 1.02]); }
+  const inner = []; for (let i = 0; i <= 12; i++) { const t = i / 12, a = Math.PI * (1.94 - t * 0.88); inner.push([x + Math.cos(a) * 60, y - 22 + Math.sin(a) * 30 + (i % 3 === 1 ? 9 : 0)]); }
+  shape(hair.concat(inner), C.hair, 4.5);
+  stroke(ell(x - 24, y + 2, 17, 15, 30, 0.01), 3.5, INK, true); stroke(ell(x + 24, y + 2, 17, 15, 30, 0.01), 3.5, INK, true);
+  stroke([[x - 7, y], [x + 7, y]], 3.5); dot(x - 20, y + 4, 4.2); dot(x + 28, y + 4, 4.2);
+  stroke([[x - 30, y - 26], [x - 12, y - 22]], 3.5); stroke([[x + 14, y - 30], [x + 34, y - 22]], 3.5);
+  stroke([[x - 12, y + 42], [x + 4, y + 42], [x + 18, y + 36]], 4);
+  stroke([[x, y + 70], [x + 2, y + 150], [x - 2, y + 230]], 5, LINE);
+  stroke([[x - 2, y + 230], [x - 40, y + 320]], 5, LINE); stroke([[x - 2, y + 230], [x + 34, y + 322]], 5, LINE);
+  stroke([[x + 1, y + 120], [x - 40, y + 170], [x - 30, y + 210]], 5, LINE);
+  stroke([[x + 1, y + 118], [x + 70, y + 96], [x + 125, y + 70]], 5, LINE);
+  stroke([[x + 120, y + 72], [x + 245, y + 8]], 4, C.stick);
+  K.cx.restore();
+}
+const series = (() => { let s = 99; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  return Array.from({ length: 41 }, (_, i) => { const up = i <= 34 ? Math.pow(i / 34, 2.3) : 1 - (i - 34) * 0.045; return up + (r() - 0.5) * 0.07; }); })();
+function chart(x, y, w, h, draw = 1, circle = 1) {
+  shape([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], P.panel, 4.5);
+  const ax = x + 60, ay = y + h - 40, aw = w - 100, ah = h - 150, cx = K.cx;
+  cx.strokeStyle = P.grid; cx.lineWidth = 1.5;
+  for (let i = 1; i <= 4; i++) { const gy = ay - i * (ay - (y + 92)) / 4; cx.beginPath(); cx.moveTo(ax, gy); cx.lineTo(ax + aw + 10, gy); cx.stroke(); }
+  text(TITLE, x + 34, y + 44, 44, P.accent, { role: 'title', align: 'left' });
+  stroke([[ax, y + 92], [ax, ay], [ax + aw + 10, ay]], 3.5, P.line);
+  const pts = series.map((v, i) => [ax + 12 + i / 40 * (aw - 20), ay - 12 - v * ah]);
+  const n = Math.max(2, Math.round(draw * 41));
+  stroke(pts.slice(0, Math.min(n, 35)), 5, C.green); if (n > 35) stroke(pts.slice(34, n), 6, C.red);
+  text('2023', ax + 30, ay + 22, 24, P.line, { role: 'data' }); text('2026', ax + aw - 20, ay + 22, 24, P.line, { role: 'data' });
+  text('61x', x + w - 34, y + 44, 30, P.line, { role: 'data', align: 'right' });
+  if (draw >= 1) text('▼ 12.4%', pts[40][0] - 30, pts[40][1] + 42, 28, C.red, { role: 'data' });
+  if (circle > 0) {
+    const [px, py] = pts[34];
+    stroke(arc(px, py + 4, 46, 40, -2.2, -2.2 + 6.2 * circle, 40), 4.5, C.red);
+    if (circle >= 1) text('we are here?', px - 150, py + 4, 34, C.red, { rot: -0.06 });
+  }
+}
+function critter(x, y) { // a reacting side character (swap for your own cast)
+  shape(ell(x + 6, y + 106, 92, 50, 48, 0.03), C.fur, 4.5);
+  stroke([[x - 40, y + 146], [x - 43, y + 176], [x - 58, y + 178]], 5, LINE); stroke([[x + 52, y + 146], [x + 55, y + 176], [x + 70, y + 178]], 5, LINE);
+  const hornL = [[x - 54, y - 50], [x - 96, y - 60], [x - 124, y - 92], [x - 112, y - 62], [x - 84, y - 42], [x - 50, y - 34]];
+  shape(hornL, C.horn, 4); shape(hornL.map(([u, v]) => [2 * x - u, v]), C.horn, 4);
+  shape(ell(x - 90, y - 22, 30, 13, 30), C.fur, 4); shape(ell(x + 90, y - 22, 30, 13, 30), C.fur, 4);
+  shape(ell(x, y, 80, 72, 56, 0.02), C.fur, 5); shape(ell(x, y + 40, 56, 31, 48, 0.02), C.snout, 4);
+  dot(x - 20, y + 38, 6); dot(x + 20, y + 38, 6); stroke(arc(x, y + 66, 15, 13, 0.2, Math.PI - 0.2), 5, C.ring);
+  [[-28, -14], [28, -14]].forEach(([u, v]) => { shape(ell(x + u, y + v, 17, 21, 30, 0.02), C.eyeW, 3.5); dot(x + u - 2, y + v - 9, 6.5); });
+  stroke([[x - 48, y - 38], [x - 16, y - 48]], 4); stroke([[x + 16, y - 48], [x + 48, y - 38]], 4);
+  [[x - 102, y + 18, 1], [x - 92, y + 50, 0.8]].forEach(([dx, dy, k]) =>
+    shape([[dx, dy - 16 * k], [dx + 9 * k, dy], [dx + 6 * k, dy + 8 * k], [dx, dy + 10 * k], [dx - 6 * k, dy + 8 * k], [dx - 9 * k, dy]], C.sweat, 3));
+}
+function note(x, y, rot, msg) { const cx = K.cx; cx.save(); cx.translate(x, y); cx.rotate(rot); shape([[-62, -46], [62, -44], [60, 46], [-60, 44]], C.note, 3.5); text(msg, 0, 2, 29, INK); cx.restore(); }
+function bill(x, y, rot, s = 1) {
+  const cx = K.cx; cx.save(); cx.translate(x, y); cx.rotate(rot); cx.scale(s, s);
+  shape([[-48, -24], [48, -26], [50, 24], [-46, 26]], C.bill, 3.5); stroke([[-38, -16], [38, -17], [39, 15], [-37, 16]], 2, C.billDark, true);
+  text('$', 0, 1, 28, C.billDark, { role: 'data' }); cx.restore();
+}
+function bubble(x, y, w, h, tx, ty, msg) {
+  const b = ell(x, y, w / 2, h / 2, 64, 0.015), a1 = 1.95, a2 = 2.4, E = a => [x + Math.cos(a) * w / 2, y + Math.sin(a) * h / 2];
+  const tail = [E(a2), [tx, ty], E(a1)];
+  K.fill(b, C.bubble); K.fill([...tail, [x, y]], C.bubble);
+  if (!K.S.noOutline) { const ap = []; for (let i = 0; i <= 60; i++) ap.push(E(a1 - i / 60 * (Math.PI * 2 - (a2 - a1)))); stroke(ap, 4); stroke(tail, 4); }
+  text(msg, x, y + 2, 34, INK);
+}
+// pop-in transform around an anchor point
+function pop(t, t0, ax, ay, fn) {
+  const p = EASE.beat(t, t0, 0.45); if (p <= 0) return;
+  const s = EASE.outBack(p, 2.2), cx = K.cx;
+  cx.save(); cx.translate(ax, ay); cx.scale(s, s); cx.translate(-ax, -ay); fn(); cx.restore();
+}
+
+// t = seconds into the 6 s motion test; a still is just renderFrame(6).
+function renderFrame(t = 6) {
+  K.reseed(11);
+  const cx = K.cx; cx.setTransform(1, 0, 0, 1, 0, 0);
+  const crash = EASE.beat(t, 3.0, 0.5);
+  if (crash > 0 && crash < 1) { const a = (1 - crash) * 12; cx.translate(Math.sin(t * 90) * a, Math.cos(t * 70) * a); }
+  K.bg();
+  pop(t, 0.1, 880, 225, () => chart(560, 50, 640, 350, EASE.clamp((t - 0.5) / 2.5), EASE.clamp((t - 3.3) / 0.5)));
+  pop(t, 0.3, 300, 400, () => rim(() => host(300, 250)));
+  pop(t, 3.6, 640, 452, () => note(640, 452, -0.09, 'bubble?'));
+  pop(t, 1.0, 860, 600, () => rim(() => critter(860, 505)));
+  pop(t, 4.0, 1090, 462, () => bubble(1090, 462, 280, 96, 950, 520, 'Totally normal.'));
+  pop(t, 4.4, 1130, 655, () => { bill(1130, 655, 0.3, 0.85); bill(1222, 612, -0.25, 0.8); bill(1210, 700, 0.12, 0.75); });
+  if (crash > 0 && crash < 0.25) { cx.fillStyle = `rgba(255,255,255,${0.5 * (1 - crash / 0.25)})`; cx.fillRect(-50, -50, 1400, 820); }
+}
+
+K.ready().then(() => { renderFrame(+(Q.get('t') ?? 6)); window.READY = true; document.title = 'done'; });
+</script></body></html>

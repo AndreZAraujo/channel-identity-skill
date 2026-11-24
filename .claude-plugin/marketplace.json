@@ -1,0 +1,11 @@
+{
+  "name": "channel-identity",
+  "owner": { "name": "AndreZAraujo", "url": "https://github.com/AndreZAraujo" },
+  "plugins": [
+    {
+      "name": "channel-identity",
+      "source": "./",
+      "description": "Build a YouTube channel's visual and sound identity one decision at a time."
+    }
+  ]
+}

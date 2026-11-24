@@ -1,0 +1,145 @@
+# The steps in detail
+
+For each step: what it decides, what stays fixed, typical options, and what the
+receipt should record. Options are examples. Tailor them to the channel's topic and
+to what the user has already rejected.
+
+---
+
+## 1. Tone and audience
+
+**Decides:** language and market, topic scope, how much the audience already knows,
+and the narrator's attitude.
+**Options:** offer 3–4 voices with one sample line each, written about the channel's
+real topic. Examples: patient teacher, skeptical friend, deadpan documentary,
+hype-free analyst. Combinations are common ("skeptical friend, occasional sarcasm").
+**Receipt:** language, topic, audience level, voice and what the voice never does.
+
+## 2. Stroke style
+
+**Decides:** how lines and fills are drawn.
+**Fixed:** the scene and its content.
+**Options:** marker (wobbly outlines), chalk (grain, hatching), paper cutout (torn
+edges, shadows), clean vector (uniform outlines, flat colour). Others: crosshatch ink,
+riso print, pixel art, rubber-hose 1930s.
+**Note:** add a line on how each style animates and what it costs to produce.
+**Receipt:** the style, outline weight, and whether fills are flat or textured.
+
+## 3. Background
+
+**Decides:** the surface behind everything.
+**Options:** white, light grid, soft tint, dark (terminal-like), paper texture.
+**Watch:** a dark background makes dark outlines disappear. Note it now and solve it
+in the host step with a light rim (`withRim`) or light free-standing lines.
+**Receipt:** the background, and how charts and characters sit on it (panels? rims?).
+
+## 4. Palette
+
+**Decides:** colour tokens: bg, panel, grid, line, accent, up/positive,
+down/negative, highlight.
+**Options:** 4 palettes on the chosen background, each with a swatch row. Include one
+safe option and one bold one.
+**Watch:** near-black backgrounds can merge with the YouTube player bars. Plan a
+vignette or centre glow for step 9. Check that the up and down colours still differ
+for colour-blind viewers (add ▲▼ symbols anyway).
+**Receipt:** the hex values for every token.
+
+## 5. Typography
+
+**Decides:** three roles: title, label (speech and annotations) and data (numbers).
+**Options:** sets such as round (one friendly family), terminal (grotesk + mono),
+editorial (condensed + sans + mono), scribble (heavy display + handwritten + mono).
+**Rule worth proposing:** one role per kind of content, e.g. "data in mono, opinions
+handwritten". It gives the viewer a visual cue for fact vs. take.
+**Receipt:** the families, weights, case, and a fallback for thumbnail sizes.
+
+## 6. Host
+
+**Decides:** the recurring presenter: who or what it is, its style and expressions.
+**Expect several rounds.** This is the step users reject most.
+- Round 1: 4 archetypes drawn on the current scene.
+- If rejected, go wide: 10–12 very different kinds (professions, objects, historical
+  types, symbols, animals).
+- Then narrow: the favourites × 3 art styles each, including some outside the locked
+  look, to test whether the look should change.
+- Then: the chosen character × 10 drawing styles that fit the locked world.
+**Make it do something:** a mechanic tied to the topic (e.g. a creature whose colour
+follows the data) makes the host memorable and useful in every video.
+**Show:** a full scene card plus a sheet of 3 expressions (neutral or smug,
+doubtful, shocked).
+**Watch:** caricatures of real people; heads floating off bodies (add necks);
+outlines lost on dark backgrounds.
+**Receipt:** the character, drawing style, colours, expressions and the mechanic.
+
+## 7. Recurring cast
+
+**Decides:** the side characters that personify recurring ideas (for a finance
+channel: bull, bear, central bank, inflation...), plus props and locations.
+**Options:** 3 versions of each main role, all in the host's style, and a list of
+supporting cast for the user to approve or cut.
+**Watch:** slang that doesn't translate between markets. Check the term the target
+audience actually uses. Keep generic stand-ins for real companies and people, with
+no logos and no likenesses.
+**Show:** individual cards, then a lineup and 2–4 storyboard frames with the cast
+acting together.
+**Receipt:** each role's design, and scene rules ("in bubble topics the balloon pops,
+then the bear walks in").
+
+## 8. Charts and annotations
+
+**Decides:** how information appears: panels, labels, sources, emphasis.
+**Options:** e.g. a terminal panel, an old newspaper clipping, a chart drawn straight
+on the background, an LED or split-flap board. They often end up assigned to
+different uses (default / history / climax / opening).
+**Shared rules:** colour plus a symbol for direction, a source line on every chart,
+and a disclaimer where the topic needs one.
+**Receipt:** which system is used when.
+
+## 9. Motion and rhythm
+
+**Decides:** easing, cut cadence, emphasis effects, transitions.
+**Render:** the same 6-second beat in 3–4 motion packages (e.g. bouncy overshoot;
+live draw-on; hard cuts with punch-zoom and shake; low frame-rate boil with grain).
+**Then:** a small round only for chapter transitions (wipe in the accent colour,
+whip pan, zoom into a data point). Users often assign each one a job.
+**Watch:** iris-out and other classic cartoon transitions read as "kids' show" to
+many users. Shake and flash work best saved for the dramatic moments.
+**Receipt:** the base package, cut cadence (seconds per shot), what's reserved for
+special moments, and the transition rules.
+
+## 10. Sound
+
+**Decides:** music bed, effects and sonic logo.
+**Render:** the final motion test with the same SFX and 3–4 beds (e.g. lo-fi,
+1930s ragtime, documentary tension, effects only). Tell the user to turn the sound on.
+**Signature ideas:** the bed muffles at the crash moment; the music tape-stops on
+chapter change; a short "ding" as the sonic logo.
+**Watch:** some users hear a noise whoosh as "paper being dragged". Have
+alternatives ready (tape stop, digital chirp, key click). Synthesized beds only show
+a direction; final music comes from a library licensed for YouTube.
+**Receipt:** the bed, the SFX list with their moments, the sonic logo, and the source
+of the final music.
+
+## 11. Name, logo, avatar, banner
+
+**Decides:** the channel name (often also the host's name), the wordmark, the avatar
+and the banner.
+**Render at real sizes:** avatar at 800×800 and at 48 px; banner at 2560×1440 with
+the 1546×423 safe area marked.
+**Watch:** check that the name isn't taken on YouTube and the main social networks,
+and that the handle and domain are available.
+**Receipt:** the name, handle, files and the clear-space rules.
+
+## 12. Thumbnail template
+
+**Decides:** a repeatable layout: where the host sits, text size and count, how the
+data appears.
+**Render:** 3–4 templates with a real video idea, at 1280×720 and at ~168×94 in a
+mock feed next to other thumbnails.
+**Rule of thumb:** 3–4 words maximum, one face or emotion, one number.
+**Receipt:** the template and its rules.
+
+## Pilot
+
+A 1–3 minute video that uses every decision. Treat it as a test: watch what breaks
+(pacing, readability, sound balance) and reopen the step it belongs to.

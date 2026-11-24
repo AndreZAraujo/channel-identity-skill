@@ -1,0 +1,8 @@
+# renders and scratch output
+frames/
+out/
+*.wav
+node_modules/
+__pycache__/
+.DS_Store
+CLAUDE.md

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Identity Notebook</title>
+<!-- Identity notebook template. One page per channel; it grows one section per step.
+     Conventions (see references/notebook.md):
+       - rail: every step; class done / now / redo (reopened)
+       - a decided step collapses into a .receipt (what was chosen + derived rules + what was cut)
+       - the open step shows its options in .grid (2 cols) or .grid.g3 (3 cols), then .pick and .answer
+       - images live in img/, named stepNN_<letter>.jpg; motion/sound options use <video controls>
+     Write it in the user's language. -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout: one narrow reading column; a step rail on top, decisions locked as receipts, options as a 2x2 contact sheet */
+:root{
+  --bg:#f5f6f3; --surface:#ffffff; --ink:#15181c; --muted:#5d636b; --line:#dcdfd9;
+  --up:#1d8a4f; --down:#cf3a2c; --hi:#f2d34a; --chip:#e9ece6;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:Inter,ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111417; --surface:#1a1e22; --ink:#eceee9; --muted:#9aa1a8; --line:#2c3238;
+  --up:#4cc27f; --down:#ff6b5e; --hi:#e6c63e; --chip:#252a2f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111417; --surface:#1a1e22; --ink:#eceee9; --muted:#9aa1a8; --line:#2c3238;
+  --up:#4cc27f; --down:#ff6b5e; --hi:#e6c63e; --chip:#252a2f; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:48px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0;max-width:68ch}
+.lab{font:500 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:grid;gap:14px}
+header p{color:var(--muted);font-size:1.05rem}
+
+/* step rail */
+.rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;list-style:none;padding:0;margin:0;counter-reset:s}
+.rail li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:4px;font-size:.88rem;line-height:1.3}
+.rail li::before{content:counter(s,decimal-leading-zero);font:500 .7rem/1 var(--mono);color:var(--muted)}
+.rail .blk{font:500 .66rem/1 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.rail li.done{border-color:var(--up)}
+.rail li.done::before{content:counter(s,decimal-leading-zero) "  ✓ decided";color:var(--up)}
+.rail li.now{border:2px solid var(--ink);padding:9px 11px}
+.rail li.now::before{content:counter(s,decimal-leading-zero) "  ← now";color:var(--ink)}
+
+/* locked decision receipt */
+.receipt{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--up);border-radius:6px;padding:20px 22px;display:grid;gap:14px}
+.receipt dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:0}
+.receipt dt{font:500 .74rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.receipt dd{margin:0}
+@media (max-width:560px){.receipt dl{grid-template-columns:1fr}.receipt dd{margin-bottom:6px}}
+
+section{display:grid;gap:18px}
+.fixed{display:flex;flex-wrap:wrap;gap:8px}
+.fixed span{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:.86rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.opt img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
+.opt .body{padding:18px 20px 20px;display:grid;gap:12px;align-content:start}
+.opt .head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.opt .letter{font:800 2rem/1 var(--display)}
+.opt .cost{margin-left:auto;font:500 .72rem/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:5px 8px;border-radius:4px;background:var(--chip)}
+.opt ul{margin:0;padding-left:1.1em;display:grid;gap:4px;font-size:.94rem}
+.opt .pro li::marker{content:"+  ";color:var(--up);font-weight:700}
+.opt .con li::marker{content:"–  ";color:var(--down);font-weight:700}
+.opt .anim{font-size:.9rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.opt .anim b{color:var(--ink);font-weight:600}
+.opt a{color:inherit;text-underline-offset:3px}
+
+.pick{background:var(--ink);color:var(--bg);border-radius:8px;padding:24px 26px;display:grid;gap:12px}
+.pick .lab{color:inherit;opacity:.7}
+.pick h3{font-size:1.5rem}
+.pick mark{background:var(--hi);color:#15181c;padding:0 4px;border-radius:2px}
+.answer{display:grid;gap:10px}
+.answer code{font:500 .92rem var(--mono);background:var(--chip);padding:2px 6px;border-radius:4px}
+.chosen{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:20px;align-items:center}
+.chosen img{border-radius:6px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;width:100%}
+@media (max-width:640px){.chosen{grid-template-columns:1fr}}
+details summary{cursor:pointer;font-weight:600;font-size:.94rem}
+details summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sw{display:flex;flex-wrap:wrap;gap:6px 12px;font:500 .72rem/1 var(--mono);color:var(--muted)}
+.sw span{display:inline-flex;align-items:center;gap:6px}
+.sw i{width:16px;height:16px;border-radius:3px;border:1px solid var(--line);display:inline-block}
+.pick .sw{color:inherit;opacity:.85}
+.spec{background:#0b0d10;border-radius:6px;padding:14px 16px;display:grid;gap:10px}
+.spec span{display:block;overflow-wrap:anywhere}
+.fonts{font:500 .78rem/1.4 var(--mono);color:var(--muted)}
+.receipt dd .sw{margin-top:2px}
+.opt{grid-template-rows:none;align-content:start}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.g3{grid-template-columns:1fr}}
+.opt.cast img{aspect-ratio:480/560;background:#0b0d10}
+.favs{display:grid;gap:12px}
+.favrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.favrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.favrow figure{margin:0;display:grid;gap:6px}
+.favrow img{border-radius:6px;aspect-ratio:480/560;object-fit:cover;width:100%;border:2px solid var(--hi);background:#0b0d10}
+.favrow figcaption{font-size:.86rem}
+.fav{font:500 .66rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;background:var(--hi);color:#15181c;padding:4px 6px;border-radius:3px}
+.lkrow{display:grid;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
+.lkrow h3{display:flex;align-items:baseline;gap:10px}
+.lkrow .num{font:500 .8rem/1 var(--mono);color:var(--muted)}
+.lkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.lkgrid{grid-template-columns:1fr}}
+.lk{margin:0;display:grid;gap:8px;align-content:start}
+.lk img{width:100%;aspect-ratio:480/560;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.lk figcaption{display:grid;gap:2px;font-size:.88rem}
+.lk figcaption span{color:var(--muted)}
+.rail li.redo{border-color:var(--hi)}
+.rail li.redo::before{content:counter(s,decimal-leading-zero) "  ↺ in revision";color:var(--ink)}
+.lkgrid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:900px){.lkgrid.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.lkgrid.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lkgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.lkgrid.two{grid-template-columns:1fr}}
+.opt video{display:block;width:100%;aspect-ratio:16/9;background:#0b0d10;border-bottom:1px solid var(--line)}
+.lkgrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.lkgrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px}
+</style>
+
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <span class="lab">Identity notebook · CHANNEL NAME (TBD)</span>
+    <h1>Building the channel identity, one decision at a time</h1>
+    <p>Each step changes one variable on the same test scene. Pick a letter; the decision gets locked here as a receipt and every later step is drawn on top of it.</p>
+  </header>
+
+  <ol class="rail" aria-label="Steps">
+    <li class="done"><span class="blk">Foundation</span>Tone and audience</li>
+    <li class="now"><span class="blk">Look</span>Stroke style</li>
+    <li><span class="blk">Look</span>Background</li>
+    <li><span class="blk">Look</span>Palette</li>
+    <li><span class="blk">Look</span>Typography</li>
+    <li><span class="blk">Characters</span>Host</li>
+    <li><span class="blk">Characters</span>Recurring cast</li>
+    <li><span class="blk">Information</span>Charts and annotations</li>
+    <li><span class="blk">Information</span>Motion and rhythm</li>
+    <li><span class="blk">Information</span>Sound</li>
+    <li><span class="blk">Packaging</span>Name, logo, avatar, banner</li>
+    <li><span class="blk">Packaging</span>Thumbnail template</li>
+  </ol>
+
+  <section>
+    <span class="lab">Step 01 · decided on YYYY-MM-DD</span>
+    <h2>Tone and audience</h2>
+    <div class="receipt">
+      <dl>
+        <dt>Language</dt><dd>English, for a US audience</dd>
+        <dt>Topic</dt><dd>What the channel covers, in one line</dd>
+        <dt>Audience</dt><dd>Who already knows what; what the channel can skip explaining</dd>
+        <dt>Voice</dt><dd>The narrator's attitude, e.g. "skeptical friend, occasional sarcasm"</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <span class="lab">Step 02 · choose now</span>
+    <h2>Stroke style</h2>
+    <p>Same scene, same palette and fonts; only the way lines and fills are drawn changes.</p>
+    <div class="fixed"><span>same characters</span><span>same chart</span><span>same text</span></div>
+    <div class="grid">
+      <article class="opt">
+        <img src="img/step02_A.jpg" alt="Option A: Marker" loading="lazy">
+        <div class="body">
+          <div class="head"><span class="letter">A</span><h3>Marker</h3></div>
+          <p>Hand-drawn outlines with a slight wobble on white.</p>
+          <ul class="pro"><li>Warm and personal</li><li>Fast to produce</li></ul>
+          <ul class="con"><li>Common in explainer channels</li></ul>
+        </div>
+      </article>
+      <article class="opt">
+        <img src="img/step02_B.jpg" alt="Option B: Chalk" loading="lazy">
+        <div class="body">
+          <div class="head"><span class="letter">B</span><h3>Chalk</h3></div>
+          <p>Grainy chalk lines and hatched fills on a dark board.</p>
+          <ul class="pro"><li>Classroom feel</li><li>Stands out in a feed of white thumbnails</li></ul>
+          <ul class="con"><li>Text is harder to read when small</li></ul>
+        </div>
+      </article>
+      <article class="opt">
+        <img src="img/step02_C.jpg" alt="Option C: Paper cutout" loading="lazy">
+        <div class="body">
+          <div class="head"><span class="letter">C</span><h3>Paper cutout</h3></div>
+          <p>Torn paper shapes with soft drop shadows.</p>
+          <ul class="pro"><li>Tactile and crafty</li></ul>
+          <ul class="con"><li>Every new element needs the paper treatment</li></ul>
+        </div>
+      </article>
+      <article class="opt">
+        <img src="img/step02_D.jpg" alt="Option D: Clean vector" loading="lazy">
+        <div class="body">
+          <div class="head"><span class="letter">D</span><h3>Clean vector</h3></div>
+          <p>Uniform outlines and flat colours; elements pop in with easing.</p>
+          <ul class="pro"><li>Sharp at any size</li><li>Easiest to animate</li></ul>
+          <ul class="con"><li>Personality has to come from palette and cast</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="pick">
+    <span class="lab">My recommendation</span>
+    <h3>One clear pick, with the reason</h3>
+    <p>Say which option and why in two or three sentences, and <mark>name the trade-off</mark> the user is accepting.</p>
+  </section>
+
+  <section class="answer">
+    <h3>How to answer</h3>
+    <p>Reply with a letter (<code>D</code>), a combination (<code>D with the B background</code>) or what you disliked. Next: step 03, background.</p>
+  </section>
+
+  <footer>Scenes are rendered in code. Characters are original and provisional until the host step.</footer>
+</main>
+</body></html>

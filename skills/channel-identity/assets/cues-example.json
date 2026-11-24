@@ -1,0 +1,18 @@
+{
+  "duration": 6.0,
+  "bed": "lofi",
+  "bed_gain": 0.55,
+  "muffle": [3.0, 5.0],
+  "cues": [
+    { "t": 0.10, "sfx": "pop", "gain": 0.6 },
+    { "t": 0.30, "sfx": "boing", "gain": 0.6 },
+    { "t": 0.60, "sfx": "tick_ramp", "until": 3.0 },
+    { "t": 1.00, "sfx": "pop", "gain": 0.5 },
+    { "t": 3.00, "sfx": "thud", "gain": 0.9 },
+    { "t": 3.00, "sfx": "zap", "gain": 0.7 },
+    { "t": 3.30, "sfx": "scribble", "gain": 0.7 },
+    { "t": 3.60, "sfx": "pop", "gain": 0.55 },
+    { "t": 4.00, "sfx": "pop", "gain": 0.5 },
+    { "t": 4.40, "sfx": "ding", "gain": 0.5 }
+  ]
+}

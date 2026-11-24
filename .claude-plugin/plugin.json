@@ -1,0 +1,10 @@
+{
+  "name": "channel-identity",
+  "version": "0.1.0",
+  "description": "Build a YouTube channel's visual and sound identity one decision at a time: same test scene, one variable per step, rendered options, locked receipts.",
+  "author": { "name": "AndreZAraujo", "url": "https://github.com/AndreZAraujo" },
+  "homepage": "https://github.com/AndreZAraujo/channel-identity-skill",
+  "repository": "https://github.com/AndreZAraujo/channel-identity-skill",
+  "license": "MIT",
+  "keywords": ["youtube", "branding", "animation", "style-guide", "explainer", "skill"]
+}
