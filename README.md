@@ -69,6 +69,8 @@ skills/channel-identity/
   references/lessons.md       mistakes seen in real runs
   scripts/scene-kit.js        canvas toolkit: stroke styles, palettes, fonts, rim light, easing
   scripts/render_frames.mjs   headless Chrome renderer (stills or frame sequences)
+  scripts/layout_probe.js     records every text drawn on a canvas (real px size, box) and the data marks
+  scripts/layout_check.mjs    checks frames: type size floor, text on data or overlapping, empty space
   scripts/sfx.py              synthesized SFX and music beds from a cue sheet
   scripts/check_names.py      name check: YouTube handle, channel search, .com
   assets/test-scene.html      reference scene; every option is a URL parameter
@@ -95,6 +97,10 @@ Result: [examples/motion-test.mp4](examples/motion-test.mp4)
 
 ## Notes
 
+- **Text is measured, not eyeballed.** Most viewers watch on a phone, where a 1280×720 frame
+  shows at about 30 %. `scripts/layout_check.mjs` measures every text in real pixels (28 px
+  minimum on a 720-px-tall frame) and flags labels on top of the data or of each other, and
+  frames that leave too much empty.
 - **Inspired by, not copied from.** If you name a channel you admire, the skill takes
   its pacing and structure, never its look or characters.
 - **Music:** original music synthesized in code (or public-domain melodies) can ship

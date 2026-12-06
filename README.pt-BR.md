@@ -85,6 +85,10 @@ O conteúdo de cada arquivo e os comandos para testar as ferramentas estão no
   [video-production](https://github.com/AndreZAraujo/video-production-skill) leva cada
   vídeo da ideia ao envio em 15 etapas aprovadas.
 - **O elenco fixo não usa pessoas nem marcas reais.** A skill desenha tipos originais.
+- **Texto medido, não no olho.** A maioria assiste no celular, onde um quadro de 1280×720 aparece a
+  uns 30% do tamanho. `scripts/layout_check.mjs` mede cada texto em pixels reais (mínimo de 28 px
+  num quadro de 720 de altura), acusa rótulo em cima do gráfico ou de outro texto e espaço vazio
+  demais.
 
 ## Licença
 

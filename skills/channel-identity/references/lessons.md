@@ -33,6 +33,19 @@ Each of these happened in a real run. They are worth checking before you show a 
 - **Dot-matrix and LED text** need a coarse grid and big letters, or they turn into
   noise at thumbnail size.
 - **Test at small size.** Scale every option down to ~25 % and check it still reads.
+- **Storyboard frames came out with 12–20 px text and half-empty layouts**, and the user
+  stopped the review. Every frame passed a look at full size on a monitor; on a phone held
+  upright the same text was 4–6 px. Measuring fixed it: a probe that records every text's
+  real pixel size and box, the data points of each chart, and the largest empty rectangle
+  in the safe area (`scripts/layout_probe.js` + `layout_check.mjs`). After a type scale
+  (floor 28 px at 720p, headlines 36+, key numbers 56–110) and fewer words per frame, all
+  35 frames passed and read on a phone.
+- **"Fills the frame" needs a better measure than a bounding box.** A thin row of blocks
+  spanning the width covered 100 % of it while most of the frame was empty. The largest
+  empty rectangle (over 20 % of the safe area fails) catches it.
+- **Draw after the page has loaded every script.** Drawing on `document.fonts` alone ran
+  before later scripts when the fonts were cached, and frames came out black now and then.
+  Wait for `window.load` as well.
 
 ## Characters
 

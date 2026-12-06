@@ -52,6 +52,13 @@ editorial (condensed + sans + mono), scribble (heavy display + handwritten + mon
 **Rule worth proposing:** one role per kind of content, e.g. "data in mono, opinions
 handwritten". It gives the viewer a visual cue for fact vs. take.
 **Receipt:** the families, weights, case, and a fallback for thumbnail sizes.
+**Type scale for video (fix it here, in real pixels):** most views are on phones, and a 16:9
+video on an upright phone is about 390 px wide, so a 1280×720 frame shows at ~30 %. On a
+720-px-tall frame: nothing under **28 px** (≈ 8.5 px on that phone), headlines and stamps
+**36 px or more**, the key number the biggest thing on screen (56–110 px), the source line
+**18–19 px** and short enough to fit. Size in real pixels: if a font set scales a role (a
+handwritten face drawn 1.2× larger), convert, or the scale drifts. Check it with
+`scripts/layout_check.mjs`, not by eye.
 
 ## 6. Host
 
@@ -93,6 +100,11 @@ on the background, an LED or split-flap board. They often end up assigned to
 different uses (default / history / climax / opening).
 **Shared rules:** colour plus a symbol for direction, a source line on every chart,
 and a disclaimer where the topic needs one.
+**Charts on video:** two or three ticks, labels in the gutters, one highlighted series and
+the rest grey, the title says the finding, and each annotation sits on its mark with a leader
+line, in a band the data never reaches (leave headroom above or below the line for it).
+Never a label on top of the line, never a legend when a direct label fits. Top 3–5 items,
+not a top ten.
 **Receipt:** which system is used when.
 
 ## 9. Motion and rhythm

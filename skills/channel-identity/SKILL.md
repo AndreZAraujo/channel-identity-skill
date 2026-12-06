@@ -77,7 +77,10 @@ and the pitfalls seen in practice.
      and mux it onto the motion MP4 with ffmpeg (see the docstring in `sfx.py`).
 4. Look at every render yourself before showing it. Check for overlapping labels,
    gaps between body parts, text that is unreadable at 25 % size, and outlines that
-   vanish into the background.
+   vanish into the background. For frames with text or charts, also run
+   `node scripts/layout_check.mjs "<url with {id}>" <outDir> <ids…>` (the page loads
+   `scripts/layout_probe.js`): it measures every text in real pixels against the type
+   scale, flags labels on top of data or of each other, and the largest empty area.
 5. Add the round to the notebook and publish or open it. Reply with a short summary
    of the options and your recommendation.
 6. When the user answers, turn the section into a receipt and save the decision.
