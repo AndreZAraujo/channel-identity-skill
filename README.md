@@ -97,9 +97,12 @@ Result: [examples/motion-test.mp4](examples/motion-test.mp4)
 
 - **Inspired by, not copied from.** If you name a channel you admire, the skill takes
   its pacing and structure, never its look or characters.
-- **Synthesized music is a sketch.** It shows a direction. For published videos, use
-  music licensed for YouTube (YouTube Audio Library, Epidemic Sound, Artlist...) or a
-  composer.
+- **Music:** original music synthesized in code (or public-domain melodies) can ship
+  as is; otherwise use music licensed for YouTube (YouTube Audio Library, Epidemic Sound,
+  Artlist...) or a composer. Sound effects work best as real recordings, not synthesized.
+- **Next: the videos.** Once the identity is set, the companion skill
+  [video-production](https://github.com/AndreZAraujo/video-production-skill) takes each
+  video from idea to upload in 15 approval steps.
 - **No real people or brands** in recurring characters. The skill draws original types instead.
 
 ## License

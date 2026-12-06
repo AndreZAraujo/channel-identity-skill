@@ -77,9 +77,13 @@ O conteúdo de cada arquivo e os comandos para testar as ferramentas estão no
 
 - **Inspiração não é cópia.** Se você citar um canal que admira, a skill aproveita o
   ritmo e a estrutura dele, nunca o visual ou os personagens.
-- **A música sintetizada é só um esboço** para indicar a direção. Nos vídeos
-  publicados, use música com licença para o YouTube, como YouTube Audio Library,
-  Epidemic Sound ou Artlist, ou encomende de um compositor.
+- **Música:** música original sintetizada em código (ou melodias em domínio público)
+  pode ir para o vídeo publicado; fora isso, use música com licença para o YouTube, como
+  YouTube Audio Library, Epidemic Sound ou Artlist, ou encomende de um compositor. Os
+  efeitos sonoros funcionam melhor com gravações reais do que sintetizados.
+- **Depois: os vídeos.** Com a identidade pronta, a skill irmã
+  [video-production](https://github.com/AndreZAraujo/video-production-skill) leva cada
+  vídeo da ideia ao envio em 15 etapas aprovadas.
 - **O elenco fixo não usa pessoas nem marcas reais.** A skill desenha tipos originais.
 
 ## Licença
