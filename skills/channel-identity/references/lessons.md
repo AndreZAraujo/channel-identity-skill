@@ -56,6 +56,17 @@ Each of these happened in a real run. They are worth checking before you show a 
   and the topic shows.
 - **Group the cast by role.** Who tells the story, who acts in the market, and the forces
   of mood can each get their own drawing family, so the viewer reads roles at a glance.
+- **Turn the hand along the arm.** A cartoon glove drawn by one fixed function is always
+  upright (cuff down, fingers up). On an arm that hangs down, the arm then enters through
+  the fingers and the hand reads as upside down; the user caught it on a new character
+  after it had slipped through two videos on the host's resting hand. Draw every hand
+  with one helper that takes the elbow and the hand point and rotates the glove so the
+  cuff faces the elbow and the fingers point away from it. Use it in the base drawings
+  and the option sheets, not only in the animated rig, so new characters inherit it.
+- **Keep the signal colours for the signal.** If the host's body already changes colour
+  with the market (green up, red down), an accessory in those same colours competes with
+  it, and a red-and-green scarf reads as Christmas. Give accessories neutral or brand
+  colours and save seasonal colours for seasonal episodes.
 
 ## Motion and sound
 
