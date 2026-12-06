@@ -45,6 +45,17 @@ Each of these happened in a real run. They are worth checking before you show a 
   cast.
 - **No real brands or logos** in recurring characters. Use generic stand-ins such as
   a chip labelled with a made-up model name.
+- **Measure the cast, don't eyeball it.** Draw each character alone at the same scale,
+  record its height, and keep a size table plus a shared foot line. Scaled by eye, two
+  characters came out visibly smaller and the user noticed straight away.
+- **Rig the host early.** Idle glances, blinks, a mouth driven by the voice's word
+  timings and a few arm poses. A static host drawing read as "a paper cut-out" once it
+  had to carry a whole video.
+- **Fixed base, themed costume.** Keep the host's body, colours and silhouette, and change
+  only the outfit per episode (a judge's robe, a detective's coat). Recognition survives
+  and the topic shows.
+- **Group the cast by role.** Who tells the story, who acts in the market, and the forces
+  of mood can each get their own drawing family, so the viewer reads roles at a glance.
 
 ## Motion and sound
 
@@ -53,5 +64,32 @@ Each of these happened in a real run. They are worth checking before you show a 
   lo-fi bed: a tape stop, a digital chirp, a key click.
 - **You can't hear the audio you make.** Check timing with waveform plots and RMS
   levels per segment, and tell the user to listen with sound on.
-- **Synthesized music is for direction only.** For publishing, use a library
-  licensed for YouTube or commission a composer, and tell the user so.
+- **Generated music has catches.** An AI music service's section-by-section mode didn't
+  guarantee an instrumental, and a voice crept into the background. Original music
+  synthesized in code, or public-domain melodies, avoids both that and licensing
+  questions; library music licensed for YouTube is the other safe route.
+- **Listeners reject synthesized sound effects** ("they hurt the ears"). Use short real
+  recordings (CC0 or public domain, with a sources list), quiet, placed in the breaths
+  between lines.
+- **Keep the music bed steady and low.** About 17 dB under the voice, never dropping to
+  silence, no ducking, swings of 3 dB at most. Rises and silences mid-sentence were the
+  first thing the user complained about.
+- **Show loudness as "how loud" bars, not "dB below the voice".** A column of "dB below"
+  numbers was read backwards: asking for "20 dB" meant "quieter".
+
+## Packaging
+
+- **Thumbnail checkers are noisy.** Small changes moved a score by about 25 points, and
+  the advice contradicted the image (asking for a split screen on a split screen, an arrow
+  on an image with a huge arrow). Good for catching big problems; stop after two rounds or
+  when the score stops rising. The platform's A/B test is the real judge.
+- **What scored in two runs:** a sign/LED-board template scored best on the first try and
+  a chart-only template worst both times. Scores rose with a big character whose face is
+  lit by a spotlight, a dark clean background, numbers on solid labels with white text,
+  a split screen for comparisons and a thick arrow or circle on the key element.
+- **Keep the right-hand corners clear:** hover icons sit top right and the duration badge
+  bottom right.
+- **Upload a 1440p master.** A 1080p upload gets the platform's weaker encode; upscaling or
+  re-rendering to 2560×1440 at the end gives the better one, also for 1080p viewers. Keep
+  every review round on the fast render and do this once, when nothing else changes.
+
